@@ -335,6 +335,9 @@ int damon_set_attrs(struct damon_ctx *ctx, unsigned long sample_int,
 		    unsigned long aggr_int, unsigned long ops_upd_int,
 		    unsigned long min_nr_reg, unsigned long max_nr_reg)
 {
+	if (!sample_int || !aggr_int || sample_int > aggr_int)
+		return -EINVAL;
+
 	if (min_nr_reg < 3)
 		return -EINVAL;
 
