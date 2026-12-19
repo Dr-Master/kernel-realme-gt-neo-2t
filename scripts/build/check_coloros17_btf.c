@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /* Run in the test guest with permission to create BTF objects. */
+#define _GNU_SOURCE
+
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
