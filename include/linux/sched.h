@@ -1025,7 +1025,7 @@ struct task_struct {
 
 	struct nameidata		*nameidata;
 
-#ifdef CONFIG_SYSVIPC
+#if defined(CONFIG_SYSVIPC) && !defined(CONFIG_ARM64)
 	struct sysv_sem			sysvsem;
 	struct sysv_shm			sysvshm;
 #endif
@@ -1516,6 +1516,19 @@ struct task_struct {
 
 	/* CPU-specific state of this task: */
 	struct thread_struct		thread;
+
+#ifdef CONFIG_SYSVIPC
+#if defined(CONFIG_ARM64)
+	/*
+	 * Droidspaces / Realme vendor KABI: keep all stock task_struct field
+	 * offsets, especially task_struct.thread (3168).  On arm64
+	 * thread_struct is fixed-size, so the SysV IPC fields can live at
+	 * the tail without shifting any pre-existing member.
+	 */
+	struct sysv_sem			sysvsem;
+	struct sysv_shm			sysvshm;
+#endif
+#endif
 
 	/*
 	 * WARNING: on x86, 'thread_struct' contains a variable-sized
