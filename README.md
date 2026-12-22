@@ -10,7 +10,7 @@
 
 ## 内核特性
 
-- **Root 与隐藏**：KernelSU-Next v3.4.2、BakaSU、SuSFS v1.5.5，Manual hook；SELinux Enforcing。
+- **Root 与隐藏**：KernelSU-Next v3.4.2，Manual hook；SELinux Enforcing。
 - **Droidspaces 容器支持**：PID、NET、IPC、UTS、USER、cgroup 命名空间；SysV IPC 与 POSIX 消息队列；cgroup devices、freezer、pids、CFS bandwidth、CPUACCT、cpuset；devtmpfs、OverlayFS、tmpfs xattr/ACL、FUSE、TUN、loop、ext4。
 - **容器网络**：veth、bridge、macvlan、nftables、IPv4/IPv6 NAT、TCPMSS、conntrack；支持 NAT、host、macvlan 等容器网络模式。
 - **Vendor 兼容**：保留 MediaTek/Realme vendor KABI 偏移；预编译 Wi-Fi、蓝牙、GPS、FM 等模块可正常加载。
