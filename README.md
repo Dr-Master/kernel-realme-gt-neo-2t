@@ -10,7 +10,7 @@
 
 ## 内核特性
 
-- **Root 与隐藏**：KernelSU-Next v3.4.2，Manual hook；SELinux Enforcing。
+- **Root 与隐藏**：KernelSU-Next v3.4.2、BakaSU、SuSFS v1.5.5，Manual hook；SELinux Enforcing。
 - **Droidspaces 容器支持**：PID、NET、IPC、UTS、USER、cgroup 命名空间；SysV IPC 与 POSIX 消息队列；cgroup devices、freezer、pids、CFS bandwidth、CPUACCT、cpuset；devtmpfs、OverlayFS、tmpfs xattr/ACL、FUSE、TUN、loop、ext4。
 - **容器网络**：veth、bridge、macvlan、nftables、IPv4/IPv6 NAT、TCPMSS、conntrack；支持 NAT、host、macvlan 等容器网络模式。
 - **Vendor 兼容**：保留 MediaTek/Realme vendor KABI 偏移；预编译 Wi-Fi、蓝牙、GPS、FM 等模块可正常加载。
@@ -26,17 +26,19 @@
 - 在 `cgroup.c` 中适配 Droidspaces 的 cgroup v1 `noprefix` 前缀软链接处理。
 - 在 `release_rmx3357.config` 中启用 `CONFIG_DYNAMIC_DEBUG`，保证依赖 `__dynamic_pr_debug` 的预编译 vendor 模块可以加载。
 - 保留 KernelSU-Next 与 SuSFS，不注入 Magisk；使用 release 配置构建内核、boot 镜像和匹配的内核模块。
-- 提供 VINTF 兼容性模块。
+- 提供 VINTF 兼容性模块和可选的 release 配套模块。
 
 ## 模块
 
 - `rmx3357-vintf-fix.zip`：VINTF 兼容性模块，用于解决开机后出现的“您的设备内部出现了问题”弹窗，需通过 KernelSU-Next 安装。
+- `rmx3357-neocore-droidspaces-companion.zip`：可选的 release 配套模块，提供 NeoCore 的功耗/调度同步、UFS/TCP 调优、ART 参数调整和匹配的可加载内核模块。
 
 ## 发布文件
 
 - `boot-rmx3357-neocore-droidspaces.img`：32 MiB boot 镜像，包含内核与 KernelSU-Next，SELinux Enforcing。
 - `boot-rmx3357-stock-500.img`：原厂 `RMX3357_13.1.0.500(CN01)` 回滚 boot 镜像。
 - `rmx3357-vintf-fix.zip`：用于解决开机后“您的设备内部出现了问题”弹窗的 VINTF 兼容性模块。
+- `rmx3357-neocore-droidspaces-companion.zip`：可选的 release 配套模块。
 
 ## 安装
 
@@ -58,6 +60,8 @@ fastboot reboot
 ksud module install rmx3357-vintf-fix.zip
 ```
 
+4. 可选：安装 `rmx3357-neocore-droidspaces-companion.zip` 并重启。
+
 回滚原厂内核：
 
 ```bash
@@ -77,6 +81,7 @@ fastboot reboot
 
 - 仅适用于 `RMX3357_13.1.0.500(CN01)`；其他固件版本需要匹配对应的 boot 镜像和内核模块。
 - 本内核不包含 Magisk，root 由 KernelSU-Next 提供。
+- `rmx3357-neocore-droidspaces-companion.zip` 为可选配套模块，不安装不影响内核、KernelSU-Next 和 Droidspaces 的基本使用。
 - 使用 KernelSU-Next 时请保持 `rmx3357-vintf-fix.zip` 模块启用；删除或禁用后，系统的 VINTF 兼容性检查会恢复为原厂规则，开机弹窗会重新出现。
 - 如遇启动问题，可刷入 `boot-rmx3357-stock-500.img` 恢复原厂内核。
 
