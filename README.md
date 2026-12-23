@@ -31,7 +31,17 @@
 ## 模块
 
 - `rmx3357-vintf-fix.zip`：VINTF 兼容性模块，用于解决开机后出现的“您的设备内部出现了问题”弹窗，需通过 KernelSU-Next 安装。
-- `rmx3357-neocore-droidspaces-companion.zip`：可选的 release 配套模块，提供 NeoCore 的功耗/调度同步、UFS/TCP 调优、ART 参数调整和匹配的可加载内核模块。
+- `rmx3357-neocore-droidspaces-companion.zip`：可选的 release 配套模块，提供 NeoCore 的功耗/调度同步、UFS/TCP 调优、ART 参数调整和匹配的可加载内核模块；内置 WebUI，可在 KernelSU-Next 管理器中查看状态、切换功耗模式、加载额外内核模块。
+
+## 配套模块 WebUI
+
+`rmx3357-neocore-droidspaces-companion.zip` 自带一个简单 WebUI（`webroot/index.html`），安装并重启后在 KernelSU-Next 管理器中打开「模块 → NeoCore Droidspaces 配套模块 → 打开」即可使用，无需额外安装 App：
+
+- 查看内核版本、固件版本、当前功耗模式、`power_sync.sh` 状态与 ART 参数。
+- 切换功耗模式（超级省电 / 省电 / 平衡 / GT），对应 `/proc/sys/kernel/sched_power_profile`。系统切换功耗模式时，`power_sync.sh` 会自动同步并覆盖手动设置。
+- 查看已加载内核模块，点击按钮或输入模块名，通过 `neocore-modprobe` 加载额外内核模块（用于外置 USB 网卡、CAN、SDR、USB 串口等；手机自带的 Wi-Fi、蓝牙、GPS 无需在此加载）。
+
+WebUI 需要支持 WebUI 功能的 KernelSU-Next 管理器（如 v3.4.2）。
 
 ## 发布文件
 

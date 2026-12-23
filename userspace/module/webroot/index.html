@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>NeoCore 配套模块</title>
+<style>
+  :root {
+    --bg: #081014;
+    --card: #101b20;
+    --card-2: #0d171b;
+    --line: #20343b;
+    --text: #e8f3f5;
+    --muted: #8ea6ad;
+    --accent: #5eead4;
+    --accent-2: #2dd4bf;
+    --accent-ink: #042f2e;
+    --warn: #fbbf24;
+    --bad: #fb7185;
+    --good: #4ade80;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.5;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(45, 212, 191, .14), transparent 65%),
+      radial-gradient(700px 360px at 0% 0%, rgba(56, 189, 248, .08), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px calc(28px + env(safe-area-inset-bottom)); }
+  .hero { padding: 8px 4px 18px; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  h1 { margin: 10px 0 6px; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
+  .desc { margin: 0; color: var(--muted); font-size: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill {
+    display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px;
+    border: 1px solid var(--line); border-radius: 999px; background: rgba(16, 27, 32, .72);
+    color: var(--muted); font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .icon-btn {
+    width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(.96); }
+  .card {
+    background: linear-gradient(180deg, rgba(19, 32, 37, .96), rgba(13, 23, 27, .96));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; margin: 12px 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  h2 { margin: 0; font-size: 15px; letter-spacing: .01em; }
+  .badge-soft {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px;
+    border-radius: 999px; background: rgba(94, 234, 212, .1); color: var(--accent);
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .profiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .profile {
+    min-height: 66px; padding: 10px 6px; border-radius: 14px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    transition: border-color .16s ease, background .16s ease, transform .08s ease;
+  }
+  .profile b { font-size: 13px; font-weight: 700; }
+  .profile span { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .profile:active { transform: scale(.97); }
+  .profile.active { border-color: var(--accent-2); background: rgba(45, 212, 191, .14); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .25); }
+  .profile.active span { color: var(--accent); }
+  .hint { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+  .status-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; flex: 0 0 8px; }
+  .dot.on { background: var(--good); box-shadow: 0 0 10px rgba(74, 222, 128, .65); }
+  .dot.off { background: var(--warn); }
+  .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .kv > div { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+  .kv span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+  .kv b { display: block; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    min-height: 38px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 12px;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[disabled] { opacity: .5; cursor: wait; }
+  .chip.loaded { border-color: rgba(74, 222, 128, .45); color: #bbf7d0; }
+  .load-form { display: flex; gap: 8px; margin-top: 12px; }
+  .load-form input {
+    flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .load-form input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; border-color: transparent; }
+  .load-form button {
+    min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 14px;
+  }
+  .load-form button:active { transform: scale(.97); }
+  .loaded { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; max-height: 150px; overflow: auto; padding-right: 2px; }
+  .loaded span {
+    padding: 4px 8px; border-radius: 8px; background: rgba(142, 166, 173, .1);
+    color: var(--muted); font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .loaded .extra { color: var(--accent); background: rgba(94, 234, 212, .1); }
+  .foot { margin: 18px 4px 0; color: #61777e; font-size: 12px; text-align: center; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 18px); opacity: 0; pointer-events: none;
+    max-width: min(86vw, 520px); padding: 10px 14px; border-radius: 12px;
+    background: #e8f3f5; color: #081014; font-size: 13px; font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: opacity .18s ease, transform .18s ease;
+    z-index: 10; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  @media (max-width: 460px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .card { padding: 14px; }
+    .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kv { grid-template-columns: 1fr; }
+    .profile { min-height: 56px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="eyebrow">RMX3357 · KernelSU-Next</div>
+      <button id="refresh" class="icon-btn" type="button" aria-label="刷新状态" title="刷新状态">↻</button>
+    </div>
+    <h1 id="moduleName">NeoCore 配套模块</h1>
+    <p id="moduleDesc" class="desc">正在读取模块信息…</p>
+    <div class="meta">
+      <span id="moduleVersion" class="pill">版本读取中</span>
+      <span id="kernelVersion" class="pill">内核读取中</span>
+      <span id="buildId" class="pill">固件读取中</span>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="profileTitle">
+    <div class="card-head">
+      <h2 id="profileTitle">功耗模式</h2>
+      <span id="profileBadge" class="badge-soft">读取中</span>
+    </div>
+    <div class="profiles" id="profiles" role="group" aria-label="切换功耗模式">
+      <button class="profile" type="button" data-profile="0" aria-pressed="false"><b>超级省电</b><span>0</span></button>
+      <button class="profile" type="button" data-profile="1" aria-pressed="false"><b>省电</b><span>1</span></button>
+      <button class="profile" type="button" data-profile="2" aria-pressed="false"><b>平衡</b><span>2</span></button>
+      <button class="profile" type="button" data-profile="3" aria-pressed="false"><b>GT</b><span>3</span></button>
+    </div>
+    <p class="hint">对应 NeoCore 的 sched_power_profile。系统切换功耗模式时，power_sync.sh 会自动同步并覆盖手动设置。</p>
+    <div class="status-row"><span class="dot" id="syncDot"></span><span id="syncText">正在检查 power_sync…</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="artTitle">
+    <div class="card-head">
+      <h2 id="artTitle">ART 调优</h2>
+      <span class="badge-soft">system.prop</span>
+    </div>
+    <div class="kv">
+      <div><span>heapsize</span><b id="propHeapSize">—</b></div>
+      <div><span>heapgrowthlimit</span><b id="propHeapGrowth">—</b></div>
+      <div><span>dex2oat64</span><b id="propDex2oat">—</b></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="modulesTitle">
+    <div class="card-head">
+      <h2 id="modulesTitle">额外内核模块</h2>
+      <span id="modCount" class="badge-soft">—</span>
+    </div>
+    <p class="hint">仅用于外置硬件；手机自带的 Wi-Fi、蓝牙、GPS 不需要在这里加载。</p>
+    <div class="chips" id="quickModules">
+      <button class="chip" type="button" data-module="ath9k_htc">USB Wi-Fi · Atheros</button>
+      <button class="chip" type="button" data-module="rt2800usb">USB Wi-Fi · Ralink</button>
+      <button class="chip" type="button" data-module="can">CAN</button>
+      <button class="chip" type="button" data-module="vcan">vCAN</button>
+      <button class="chip" type="button" data-module="dvb_usb_rtl28xxu">SDR · RTL2832U</button>
+      <button class="chip" type="button" data-module="snd-aloop">ALSA Loopback</button>
+      <button class="chip" type="button" data-module="option">USB 调制解调器</button>
+      <button class="chip" type="button" data-module="btusb">USB 蓝牙</button>
+    </div>
+    <form id="loadForm" class="load-form" autocomplete="off">
+      <input id="modInput" type="text" inputmode="latin" placeholder="输入模块名，例如 ath9k_htc" aria-label="要加载的内核模块名" spellcheck="false">
+      <button type="submit">加载</button>
+    </form>
+    <div class="loaded" id="loadedModules" aria-label="已加载的内核模块"></div>
+  </section>
+
+  <p class="foot">WebUI 通过 KernelSU-Next 的 root 权限读取状态和执行操作。</p>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODULE_ID = "rmx3357_neocore_companion";
+  var MODDIR = "/data/adb/modules/" + MODULE_ID;
+  var EXTRA_MODULES = ["ath9k_htc", "rt2800usb", "can", "vcan", "dvb_usb_rtl28xxu", "snd-aloop", "option", "btusb"];
+  var PROFILE_LABELS = ["超级省电", "省电", "平衡", "GT"];
+  var PROFILE_COLORS = ["#60a5fa", "#4ade80", "#fbbf24", "#fb7185"];
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function ksuExec(cmd) {
+    try {
+      if (window.ksu && typeof window.ksu.exec === "function") {
+        var out = window.ksu.exec(cmd);
+        return out == null ? "" : String(out);
+      }
+    } catch (err) {
+      console.warn("ksu.exec failed:", cmd, err);
+    }
+    return "";
+  }
+
+  function notify(msg) {
+    var text = String(msg == null ? "" : msg).trim();
+    if (!text) return;
+    try {
+      if (window.ksu && typeof window.ksu.toast === "function") window.ksu.toast(text);
+    } catch (err) {}
+    var el = $("toast");
+    el.textContent = text;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  function readModuleInfo() {
+    try {
+      if (!window.ksu || typeof window.ksu.moduleInfo !== "function") return;
+      var info = JSON.parse(window.ksu.moduleInfo());
+      if (info.moduleDir) MODDIR = info.moduleDir;
+      if (info.name) $("moduleName").textContent = info.name;
+      if (info.description) $("moduleDesc").textContent = info.description;
+      if (info.version) $("moduleVersion").textContent = info.version;
+    } catch (err) {
+      console.warn("moduleInfo failed", err);
+    }
+  }
+
+  function parseProfile() {
+    var raw = ksuExec("cat /proc/sys/kernel/sched_power_profile 2>/dev/null").trim();
+    var n = parseInt(raw, 10);
+    return (n >= 0 && n <= 3) ? n : -1;
+  }
+
+  function setProfile(n) {
+    if ([0, 1, 2, 3].indexOf(n) === -1) return;
+    ksuExec("echo " + n + " > /proc/sys/kernel/sched_power_profile 2>/dev/null");
+    var now = parseProfile();
+    if (now === n) {
+      notify("已切换到 " + PROFILE_LABELS[n]);
+    } else {
+      notify("切换未生效，可能被系统功耗策略覆盖");
+    }
+    refreshStatus();
+  }
+
+  function renderProfile(n) {
+    var buttons = document.querySelectorAll(".profile");
+    for (var i = 0; i < buttons.length; i++) {
+      var active = parseInt(buttons[i].getAttribute("data-profile"), 10) === n;
+      buttons[i].classList.toggle("active", active);
+      buttons[i].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    var badge = $("profileBadge");
+    if (n >= 0) {
+      badge.textContent = PROFILE_LABELS[n] + " · " + n;
+      badge.style.color = PROFILE_COLORS[n];
+      badge.style.background = "rgba(255,255,255,.06)";
+    } else {
+      badge.textContent = "不可用";
+      badge.style.color = "";
+      badge.style.background = "";
+    }
+  }
+
+  function renderProps() {
+    $("propHeapSize").textContent = ksuExec("getprop dalvik.vm.heapsize 2>/dev/null").trim() || "—";
+    $("propHeapGrowth").textContent = ksuExec("getprop dalvik.vm.heapgrowthlimit 2>/dev/null").trim() || "—";
+    $("propDex2oat").textContent = ksuExec("getprop dalvik.vm.dex2oat64.enabled 2>/dev/null").trim() || "—";
+  }
+
+  function renderSync() {
+    var out = ksuExec("ps -A -o ARGS 2>/dev/null | grep '[p]ower_sync.sh' | head -n 1");
+    var on = out.indexOf("power_sync.sh") !== -1;
+    $("syncDot").className = "dot " + (on ? "on" : "off");
+    $("syncText").textContent = on ? "power_sync.sh 正在运行" : "未检测到 power_sync.sh";
+  }
+
+  function loadedModuleNames() {
+    var raw = ksuExec("lsmod 2>/dev/null | tail -n +2 | awk '{print $1}' | tr '\\n' ' '").trim();
+    return raw ? raw.split(/\s+/) : [];
+  }
+
+  function renderLoaded(names) {
+    var box = $("loadedModules");
+    box.textContent = "";
+    $("modCount").textContent = names.length + " 个已加载";
+    names.slice().sort().forEach(function (name) {
+      var chip = document.createElement("span");
+      chip.textContent = name;
+      if (EXTRA_MODULES.indexOf(name) !== -1) chip.className = "extra";
+      box.appendChild(chip);
+    });
+    var quick = document.querySelectorAll("#quickModules .chip");
+    for (var i = 0; i < quick.length; i++) {
+      var name = quick[i].getAttribute("data-module");
+      quick[i].classList.toggle("loaded", names.indexOf(name) !== -1);
+    }
+  }
+
+  function loadModule(name) {
+    name = String(name || "").trim();
+    if (!/^[A-Za-z0-9_.-]+$/.test(name)) {
+      notify("模块名只能包含字母、数字、下划线、点和短横线");
+      return;
+    }
+    var btn = document.querySelector('#quickModules .chip[data-module="' + name + '"]');
+    if (btn) btn.disabled = true;
+    var helper = MODDIR + "/system/bin/neocore-modprobe";
+    var out = ksuExec('"' + helper + '" ' + name + " 2>&1");
+    var names = loadedModuleNames();
+    var ok = names.indexOf(name) !== -1;
+    if (ok) {
+      notify("已加载 " + name);
+    } else {
+      notify("加载失败：" + (out.split(/\r?\n/).filter(Boolean).pop() || "未知错误"));
+    }
+    if (btn) btn.disabled = false;
+    renderLoaded(names);
+  }
+
+  function refreshStatus() {
+    $("kernelVersion").textContent = ksuExec("uname -r 2>/dev/null").trim() || "未知内核";
+    $("buildId").textContent = ksuExec("getprop ro.build.display.id 2>/dev/null").trim() || "未知固件";
+    renderProfile(parseProfile());
+    renderProps();
+    renderSync();
+    renderLoaded(loadedModuleNames());
+  }
+
+  function init() {
+    readModuleInfo();
+    refreshStatus();
+
+    $("refresh").addEventListener("click", function () {
+      refreshStatus();
+      notify("状态已刷新");
+    });
+
+    var profileButtons = document.querySelectorAll(".profile");
+    for (var i = 0; i < profileButtons.length; i++) {
+      profileButtons[i].addEventListener("click", function () {
+        setProfile(parseInt(this.getAttribute("data-profile"), 10));
+      });
+    }
+
+    var quickButtons = document.querySelectorAll("#quickModules .chip");
+    for (var j = 0; j < quickButtons.length; j++) {
+      quickButtons[j].addEventListener("click", function () {
+        loadModule(this.getAttribute("data-module"));
+      });
+    }
+
+    $("loadForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = $("modInput");
+      loadModule(input.value);
+      input.value = "";
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
